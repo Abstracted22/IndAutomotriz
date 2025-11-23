@@ -1,0 +1,50 @@
+@page
+@model TallerAutos.Frontend.Pages.RegistrarVehiculo
+@{
+    ViewData["Title"] = "Registrar Vehiculo";
+}
+
+ <partial name="_navClient" />
+ 
+<div class="conteinerDiv">
+
+    <div class="divConteiner">
+        <div class="divImg">
+            <img src="~/images/carBackground.jpg" alt="">
+        </div>
+        <div class="divForm">
+            <form class="form" method="POST">
+                <div class="divInput">
+                    <label asp-for="vehiculos.placa">Placa: </label>
+                    <input type="text" asp-for="vehiculos.placa" id="IdCar">
+                </div>
+                <div class="divInput">
+                    <label asp-for="vehiculos.modelo">Modelo: </label>
+                    <input type="text" id="modelCar" asp-for="vehiculos.modelo">
+                </div>
+                <div class="divInput">
+                    <label asp-for="vehiculos.marca">Marca: </label>
+                    <input type="text" id="MarcaCar" asp-for="vehiculos.marca">
+                </div>
+                <div class="divInput">
+                    <label asp-for="vehiculos.color">Color: </label>
+                    <input type="text" id="ColorCar" asp-for="vehiculos.color">
+                </div>
+
+                <div class="divInput">
+                    <label asp-for="vehiculos.FK_idTipoVehiculo">Tipo de auto: </label>
+                    <select id="estado" asp-for="vehiculos.FK_idTipoVehiculo">
+                    @foreach (var tipo in Model.tipoVehiculo)
+                        {
+                            <option value="@tipo.idTipoVehiculo">@tipo.tipoVehiculo</option>
+                        }
+                    </select>
+                </div>
+                <div class="divBtn">
+                    <input type="submit" value="Registrar" id="submitBtn">
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>

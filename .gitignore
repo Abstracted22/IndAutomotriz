@@ -1,0 +1,35 @@
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Build results
+bin/
+obj/
+out/
+
+# Rider
+.idea/
+
+# ASP.NET Core
+wwwroot/lib/
+.publish*/
+
+# NuGet
+*.nupkg
+packages/
+*.snupkg
+
+# Logs
+*.log
+
+# Node
+node_modules/
+dist/
+
+# OS files
+Thumbs.db
+ehthumbs.db
+Desktop.ini

@@ -1,0 +1,74 @@
+@page
+@model TallerAutos.Frontend.Pages.Registro
+@{
+    ViewData["Title"] = "Registro";
+}
+
+
+
+<div class="conteinerDiv">
+    <div class="divConteiner">
+        <div class="divImg">
+            <img src="~/images/carBackground.jpg" alt="">
+        </div>
+        <div class="divForm">
+            <form class="form" method="POST">
+                <div class="divInput"> 
+                    <label asp-for="cliente.nombre">Nombres: </label>
+                    <input type="text" asp-for="cliente.nombre">
+                </div>
+                 <div class="divInput">
+                    <label asp-for="cliente.apellido">Apellidos: </label>
+                    <input type="text" asp-for="cliente.apellido">
+                </div>
+                <div class="divInput">
+                    <label asp-for="cliente.FK_idTipoDocumento">Tipo de documento</label>
+                    <select  asp-for="cliente.FK_idTipoDocumento">
+                        @foreach (var tipo in Model.tipoDocumento)
+                        {
+                            <option value="@tipo.idTipoDocumento">@tipo.tipoDocumento</option>
+                        }
+                    </select>
+                </div>
+                <div class="divInput">
+                    <label asp-for="cliente.numeroDocumento">Documento: </label>
+                    <input type="text"  asp-for="cliente.numeroDocumento" id="userCC">
+                </div>
+                <div class="divInput">
+                    <label asp-for="cliente.correo">Correo electronico: </label>
+                    <input type="email" asp-for="cliente.correo" id="Email">
+                </div>
+                <div class="divInput">
+                    <label asp-for="cliente.telefono">Número de telefono: </label>
+                    <input type="text" asp-for="cliente.telefono" id="userPhone">
+                </div>
+                <div class="divInput">
+                    <label asp-for="cliente.contrasena">Contraseña: </label>
+                    <input type="password" asp-for="cliente.contrasena" id="userPass">
+                </div>
+                <div class="divInput">
+                    <label for="userPass2">Verificar contraseña: </label>
+                    <input type="password" id="userPass2">
+                </div>
+                <div class="divInput">
+                    <label>Tipo de usuario: </label>
+                    <select id="selectTypeUser">
+                        <option>Cliente</option>
+                        <option>Tecnico</option>
+                    </select>
+                </div>
+                <div class="divInput hidden" id="tecDiv">
+                    <label asp-for="tecnico.titulo">Ingrese su titulo: </label>
+                    <input type="text" id="tecTitle"  asp-for="tecnico.titulo"  value="texto temporal">
+                </div>
+                <div class="divBtn">
+                    <input type="submit" value="Registrarse" id="submitBtn">
+                    <a href="/" class="linkBtn">Iniciar Sesión</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+</div>
+
+<script src="~/js/addTitle.js"></script>
